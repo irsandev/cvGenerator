@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Generator - Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="stylesheet" href="/src/cv-styles.css" />
+</head>
+<body>
+  <div class="app-container no-print">
+    <header class="app-header">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><line x1="10" y1="9" x2="8" y2="9"></line></svg>
+        <h1>ProCV Generator</h1>
+      </div>
+      <button id="btn-download" class="btn btn-primary">Download PDF</button>
+    </header>
+
+    <div class="main-content">
+      <!-- Sidebar / Editor Form -->
+      <aside class="editor-pane">
+        
+        <section class="editor-section template-selection">
+          <h2>1. Pilih Template</h2>
+          <div class="template-options">
+            <label class="template-card">
+              <input type="radio" name="templateType" value="creative" checked>
+              <div class="card-content">
+                <span class="card-title">Kreatif</span>
+                <span class="card-desc">Modern & Menarik</span>
+              </div>
+            </label>
+            <label class="template-card">
+              <input type="radio" name="templateType" value="ats">
+              <div class="card-content">
+                <span class="card-title">ATS Friendly</span>
+                <span class="card-desc">Formal & Profesional</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <section class="editor-section">
+          <h2>2. Data Diri</h2>
+          <div class="form-group">
+            <label>Foto Profil (Khusus Kreatif)</label>
+            <input type="file" id="inp-photo" accept="image/*">
+          </div>
+          <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="inp-name" placeholder="M IRSAN" value="M IRSAN">
+          </div>
+          <div class="form-group">
+            <label>Posisi Pekerjaan (Job Title) - Disembunyikan di Kreatif</label>
+            <input type="text" id="inp-title" placeholder="Job Title" value="">
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="inp-email" placeholder="muhammad.irsan.dev@gmail.com" value="muhammad.irsan.dev@gmail.com">
+            </div>
+            <div class="form-group">
+              <label>No. Telepon</label>
+              <input type="text" id="inp-phone" placeholder="0815 6393 1259" value="0815 6393 1259">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Lokasi / Alamat</label>
+            <input type="text" id="inp-location" placeholder="Cianjur, Jawa Barat" value="Cianjur, Jawa Barat">
+          </div>
+          <div class="form-group">
+            <label>Portfolio / Website (Opsional)</label>
+            <input type="text" id="inp-portfolio" placeholder="portofolio-irsandev.vercel.app" value="portofolio-irsandev.vercel.app">
+          </div>
+          
+          <div class="form-group">
+            <label>Ringkasan Profil</label>
+            <textarea id="inp-summary" rows="4" placeholder="Deskripsikan diri Anda secara singkat..."></textarea>
+          </div>
+        </section>
+
+        <section class="editor-section">
+          <h2>3. Pengalaman Kerja</h2>
+          <div id="experience-list">
+            <!-- Dynamic items go here -->
+          </div>
+          <button class="btn btn-outline" id="btn-add-exp">+ Tambah Pengalaman</button>
+        </section>
+
+        <section class="editor-section">
+          <h2>4. Pendidikan</h2>
+          <div id="education-list">
+            <!-- Dynamic items go here -->
+          </div>
+          <button class="btn btn-outline" id="btn-add-edu">+ Tambah Pendidikan</button>
+        </section>
+
+        <section class="editor-section">
+          <h2>5. Keahlian (Skills)</h2>
+          <div class="form-group">
+            <label>Tools & Hard Skill</label>
+            <textarea id="inp-hardskill" rows="6" placeholder="Keahlian Utama&#10;Deskripsi Keahlian">Web & App Development
+Node.js, Aplikasi Kasir/Laundry.
+
+Video Editing & Content
+Canva, CapCut, Premiere.
+
+Digital Marketing
+Medsos & Teks Promosi.
+
+Ms Office & Admin
+Word, Excel, PPT.
+
+Troubleshooting Jaringan
+Hardware & Networking.</textarea>
+          </div>
+          <div class="form-group">
+            <label>Soft Skill</label>
+            <textarea id="inp-softskill" rows="6" placeholder="Keahlian Soft Skill&#10;Deskripsi">Direct Selling
+Akuisisi Klien Lapangan.
+
+Public Speaking
+YouTube Live Streaming.
+
+Adaptasi Lapangan
+Mobilitas Tinggi.
+
+Target-Oriented
+Memenuhi Target Penjualan.
+
+Teliti & Tanggung Jawab
+Administrasi Operasional.</textarea>
+          </div>
+        </section>
+
+        <section class="editor-section ats-only" id="section-cert">
+          <h2>6. Sertifikasi & Penghargaan (Khusus ATS)</h2>
+          <div class="form-group">
+            <label>Sertifikasi (Pisahkan tiap item dengan enter baru)</label>
+            <textarea id="inp-cert" rows="3" placeholder="- Certified Legal..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Penghargaan (Pisahkan tiap item dengan enter baru)</label>
+            <textarea id="inp-award" rows="3" placeholder="- 1st place in..."></textarea>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- Preview Pane -->
+      <main class="preview-pane">
+        <div class="preview-container" id="cv-preview">
+          <!-- CV Content is injected here -->
+        </div>
+      </main>
+    </div>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
